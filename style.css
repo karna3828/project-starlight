@@ -1,0 +1,1275 @@
+/* ================================================= */
+/* STARLIGHT OS */
+/* ================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    background:#050505;
+    color:#ffffff;
+    overflow:hidden;
+
+}
+
+/* ================================================= */
+/* COMMON */
+/* ================================================= */
+
+.scene{
+
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    flex-direction:column;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:1s;
+
+    background:
+    radial-gradient(circle at top,#1d1b18 0%,#050505 65%);
+
+}
+
+.scene.active{
+
+    opacity:1;
+    visibility:visible;
+
+}
+
+.tapText{
+
+    margin-top:45px;
+
+    color:#d7c3a3;
+
+    font-size:14px;
+
+    letter-spacing:3px;
+
+    animation:tapBlink 2s infinite;
+
+    user-select:none;
+
+}
+
+h1,h2,h3,p{
+
+    text-align:center;
+
+}
+
+button{
+
+    cursor:pointer;
+
+    border:none;
+
+    outline:none;
+
+}
+
+/* ================================================= */
+/* BOOT SCREEN */
+/* ================================================= */
+
+.bootContainer{
+
+    width:80%;
+    max-width:700px;
+
+}
+
+.logo{
+
+    font-size:60px;
+
+    font-weight:600;
+
+    letter-spacing:8px;
+
+    margin-bottom:70px;
+
+    color:#ffffff;
+
+}
+
+.progressContainer{
+
+    width:100%;
+
+    height:7px;
+
+    background:#2b2b2b;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+}
+
+#progressBar{
+
+    width:0%;
+
+    height:100%;
+
+    background:#d8c2a0;
+
+    transition:.2s;
+
+}
+
+#bootText{
+
+    margin-top:40px;
+
+    font-size:24px;
+
+    color:#d8c2a0;
+
+    letter-spacing:2px;
+
+}
+
+/* ================================================= */
+/* SCANNER */
+/* ================================================= */
+
+.scannerContainer{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+.scannerContainer h2{
+
+    font-size:34px;
+
+    font-weight:500;
+
+    margin-bottom:40px;
+
+}
+
+.scannerBox{
+
+    width:300px;
+
+    height:380px;
+
+    border:2px solid rgba(255,255,255,.3);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    background:#111;
+
+}
+
+#scanImage{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+#scanLine{
+
+    position:absolute;
+
+    top:-10px;
+
+    left:0;
+
+    width:100%;
+
+    height:4px;
+
+    background:#d8c2a0;
+
+    box-shadow:
+
+    0 0 20px #d8c2a0,
+
+    0 0 40px #d8c2a0;
+
+}
+
+#scannerStatus{
+
+    margin-top:30px;
+
+    font-size:22px;
+
+    color:#d8c2a0;
+
+}
+
+/* ================================================= */
+/* RESULT */
+/* ================================================= */
+
+.resultContainer{
+
+    width:80%;
+    max-width:700px;
+
+}
+
+.resultContainer h2{
+
+    margin-bottom:50px;
+
+    font-size:40px;
+
+}
+
+#resultLines{
+
+    font-size:22px;
+
+    line-height:50px;
+
+    text-align:left;
+
+    color:#d8c2a0;
+
+}
+
+/* ================================================= */
+/* WELCOME */
+/* ================================================= */
+
+.welcomeContainer{
+
+    text-align:center;
+
+}
+
+.welcomeContainer h1{
+
+    font-size:55px;
+
+    margin-bottom:15px;
+
+}
+
+#herName{
+
+    color:#d8c2a0;
+
+}
+
+.welcomeContainer p{
+
+    font-size:22px;
+
+    margin-top:10px;
+
+}
+
+#beginJourney{
+
+    margin-top:60px;
+
+    padding:18px 45px;
+
+    border-radius:40px;
+
+    background:#d8c2a0;
+
+    color:black;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+#beginJourney:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:0 0 25px rgba(216,194,160,.4);
+
+}
+
+/* ================================================= */
+/* ANIMATION */
+/* ================================================= */
+
+@keyframes tapBlink{
+
+    0%{
+
+        opacity:.2;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:.2;
+
+    }
+
+}
+/* ================================================= */
+/* JOURNEY SCREEN */
+/* ================================================= */
+
+.journeyContainer{
+
+    text-align:center;
+
+    width:80%;
+    max-width:700px;
+
+}
+
+.journeyContainer h1{
+
+    font-size:52px;
+
+    margin-bottom:30px;
+
+}
+
+.journeyContainer p{
+
+    font-size:22px;
+
+    color:#d8c2a0;
+
+    line-height:40px;
+
+}
+
+
+/* ================================================= */
+/* GIFT SCREEN */
+/* ================================================= */
+
+.giftContainer{
+
+    text-align:center;
+
+}
+
+#giftBox{
+
+    font-size:140px;
+
+    animation:giftFloat 3s ease-in-out infinite;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    user-select:none;
+
+}
+
+#giftBox:hover{
+
+    transform:scale(1.1);
+
+}
+
+.giftContainer p{
+
+    margin-top:30px;
+
+    font-size:22px;
+
+    color:#d8c2a0;
+
+}
+
+
+/* ================================================= */
+/* ENVELOPE */
+/* ================================================= */
+
+.envelopeContainer{
+
+    text-align:center;
+
+}
+
+#envelope{
+
+    font-size:130px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    animation:giftFloat 3s ease-in-out infinite;
+
+}
+
+#envelope:hover{
+
+    transform:scale(1.1) rotate(-4deg);
+
+}
+
+.envelopeContainer p{
+
+    margin-top:25px;
+
+    font-size:22px;
+
+    color:#d8c2a0;
+
+}
+
+
+/* ================================================= */
+/* LETTER */
+/* ================================================= */
+
+.letterContainer{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+}
+
+#letterPaper{
+
+    width:85%;
+
+    max-width:850px;
+
+    height:75vh;
+
+    background:#f7f0e5;
+
+    color:#222;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    overflow-y:auto;
+
+    box-shadow:
+
+    0 0 50px rgba(216,194,160,.25);
+
+}
+
+#letterPaper::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+#letterPaper::-webkit-scrollbar-thumb{
+
+    background:#d8c2a0;
+
+    border-radius:20px;
+
+}
+
+#letterContent{
+
+    white-space:pre-wrap;
+
+    font-size:20px;
+
+    line-height:40px;
+
+    letter-spacing:.5px;
+
+}
+
+
+/* ================================================= */
+/* PHOTO GALLERY */
+/* ================================================= */
+
+.galleryContainer{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+#galleryImage{
+
+    width:340px;
+
+    height:470px;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+    border:8px solid white;
+
+    box-shadow:
+
+    0 0 35px rgba(255,255,255,.18);
+
+    transition:.5s;
+
+}
+
+#galleryImage:hover{
+
+    transform:scale(1.03);
+
+}
+
+#galleryCaption{
+
+    margin-top:35px;
+
+    font-size:22px;
+
+    color:#d8c2a0;
+
+    max-width:650px;
+
+    line-height:38px;
+
+}
+
+
+/* ================================================= */
+/* FLOAT ANIMATION */
+/* ================================================= */
+
+@keyframes giftFloat{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+/* ================================================= */
+/* MEMORY SCREEN */
+/* ================================================= */
+
+.memoryContainer{
+
+    width:85%;
+    max-width:900px;
+
+    text-align:center;
+
+}
+
+
+.memoryContainer h1{
+
+    font-size:50px;
+
+    margin-bottom:40px;
+
+}
+
+
+#memoryText{
+
+    font-size:24px;
+
+    line-height:45px;
+
+    color:#d8c2a0;
+
+}
+
+
+
+/* ================================================= */
+/* FINAL SURPRISE SCREEN */
+/* ================================================= */
+
+
+.finalContainer{
+
+    text-align:center;
+
+}
+
+
+.finalContainer h1{
+
+    font-size:60px;
+
+    letter-spacing:3px;
+
+}
+
+
+.finalContainer p{
+
+    margin-top:30px;
+
+    font-size:25px;
+
+    color:#d8c2a0;
+
+}
+
+
+
+#finalHeart{
+
+    font-size:120px;
+
+    margin-top:40px;
+
+    animation:heartBeat 1.5s infinite;
+
+}
+
+
+
+/* ================================================= */
+/* PARTICLES */
+/* ================================================= */
+
+
+.star{
+
+    position:absolute;
+
+    width:3px;
+
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:starMove linear infinite;
+
+}
+
+
+
+@keyframes starMove{
+
+
+    from{
+
+        transform:translateY(100vh);
+
+        opacity:0;
+
+    }
+
+
+    50%{
+
+        opacity:1;
+
+    }
+
+
+    to{
+
+        transform:translateY(-20vh);
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+/* ================================================= */
+/* HEART ANIMATION */
+/* ================================================= */
+
+
+@keyframes heartBeat{
+
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+
+    50%{
+
+        transform:scale(1.15);
+
+    }
+
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+
+/* ================================================= */
+/* GLOW EFFECTS */
+/* ================================================= */
+
+
+.glow{
+
+    text-shadow:
+
+    0 0 10px #d8c2a0,
+
+    0 0 30px #d8c2a0;
+
+}
+
+
+
+.fadeIn{
+
+    animation:fadeIn 2s forwards;
+
+}
+
+
+
+@keyframes fadeIn{
+
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* ================================================= */
+/* MUSIC BUTTON */
+/* ================================================= */
+
+
+#musicButton{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:30px;
+
+
+    width:55px;
+
+    height:55px;
+
+
+    border-radius:50%;
+
+
+    background:#d8c2a0;
+
+    color:black;
+
+
+    font-size:22px;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    z-index:999;
+
+
+    box-shadow:
+
+    0 0 25px rgba(216,194,160,.5);
+
+}
+
+
+
+/* ================================================= */
+/* MOBILE RESPONSIVE */
+/* ================================================= */
+
+
+@media(max-width:600px){
+
+
+
+.logo{
+
+    font-size:38px;
+
+    letter-spacing:5px;
+
+}
+
+
+
+#bootText{
+
+    font-size:18px;
+
+}
+
+
+
+.scannerBox{
+
+    width:240px;
+
+    height:320px;
+
+}
+
+
+
+.welcomeContainer h1{
+
+    font-size:38px;
+
+}
+
+
+
+.journeyContainer h1{
+
+    font-size:38px;
+
+}
+
+
+
+#giftBox{
+
+    font-size:100px;
+
+}
+
+
+
+#envelope{
+
+    font-size:90px;
+
+}
+
+
+
+#letterPaper{
+
+    width:90%;
+
+    height:70vh;
+
+    padding:25px;
+
+}
+
+
+
+#letterContent{
+
+    font-size:17px;
+
+    line-height:32px;
+
+}
+
+
+
+#galleryImage{
+
+    width:260px;
+
+    height:360px;
+
+}
+
+
+
+.finalContainer h1{
+
+    font-size:40px;
+
+}
+
+
+
+.finalContainer p{
+
+    font-size:20px;
+
+}
+
+
+}
+/* ================================================= */
+/* STARLIGHT OS FINAL UPGRADES */
+/* ================================================= */
+
+
+/* ================================================= */
+/* CAKE ANIMATION */
+/* ================================================= */
+
+
+#cake{
+
+    font-size:150px;
+
+    cursor:pointer;
+
+    animation:cakeFloat 3s ease-in-out infinite;
+
+    transition:.5s;
+
+    user-select:none;
+
+}
+
+
+#cake:hover{
+
+    transform:scale(1.15);
+
+    filter:drop-shadow(0 0 30px #d8c2a0);
+
+}
+
+
+
+.cakeContainer h2{
+
+    margin-top:30px;
+
+    color:#d8c2a0;
+
+    font-size:35px;
+
+}
+
+
+
+
+@keyframes cakeFloat{
+
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+
+    50%{
+
+        transform:translateY(-20px);
+
+    }
+
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+
+}
+
+
+
+
+
+
+
+/* ================================================= */
+/* FIREWORK SCREEN */
+/* ================================================= */
+
+
+
+#fireworkScreen{
+
+    background:black;
+
+}
+
+
+
+#fireworksCanvas{
+
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    z-index:10;
+
+
+}
+
+
+
+
+
+
+
+
+/* ================================================= */
+/* FINAL CINEMATIC ENDING */
+/* ================================================= */
+
+
+
+#endingScreen{
+
+
+    background:black;
+
+    z-index:20;
+
+
+}
+
+
+
+.endingContainer{
+
+
+    width:85%;
+
+    max-width:800px;
+
+    text-align:center;
+
+
+}
+
+
+
+#endingText{
+
+
+    color:white;
+
+    font-size:26px;
+
+    line-height:2;
+
+    letter-spacing:1px;
+
+    white-space:pre-line;
+
+
+    text-shadow:
+
+    0 0 10px #d8c2a0,
+
+    0 0 25px rgba(216,194,160,.5);
+
+
+}
+
+
+
+
+
+
+
+
+/* ================================================= */
+/* GALLERY IMPROVEMENT */
+/* ================================================= */
+
+
+#galleryImage{
+
+
+    animation:photoAppear 1s;
+
+
+}
+
+
+
+@keyframes photoAppear{
+
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.9);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+
+}
+
+
+
+
+
+
+
+/* ================================================= */
+/* EXTRA STAR GLOW */
+/* ================================================= */
+
+
+#particles{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:-1;
+
+
+}
+
+
+
+
+/* ================================================= */
+/* MOBILE FINAL FIX */
+/* ================================================= */
+
+
+
+@media(max-width:600px){
+
+
+
+#cake{
+
+    font-size:100px;
+
+}
+
+
+
+#endingText{
+
+
+    font-size:18px;
+
+    line-height:1.8;
+
+
+}
+
+
+
+}
